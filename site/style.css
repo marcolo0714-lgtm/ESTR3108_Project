@@ -11,3 +11,6 @@
 .run-picker select{font:inherit;max-width:100%;appearance:none;border:1px solid var(--line);border-radius:5px;padding:9px 36px 9px 12px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath fill='none' stroke='%23536575' stroke-width='1.5' d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 10px center}
 .action-buy{background:#e5f3ec;color:#146342}.action-sell{background:#fbe9e7;color:#a1362a}.matrix .has-trade{background:#eef8f3;border-color:#9ec9b5}.chart-readout{min-height:48px;line-height:1.6}
 @media(max-width:760px){.run-picker{gap:10px}.run-picker .meta{flex-basis:100%}.run-picker select{font-size:.9375rem}.chart-readout{min-height:90px}}
+
+/* Keep the stock/date selectors visible underneath the responsive header. */
+.toolbar{position:sticky;top:var(--header-height,80px);z-index:4;background:#fff}

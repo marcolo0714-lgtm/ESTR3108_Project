@@ -2,6 +2,11 @@
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+// Keep the explorer controls below the navigation, including when it wraps.
+const header = $('.header');
+const syncHeaderHeight = () => document.documentElement.style.setProperty('--header-height', `${header.getBoundingClientRect().height}px`);
+new ResizeObserver(syncHeaderHeight).observe(header);
+syncHeaderHeight();
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const money = value => new Intl.NumberFormat('en-US', {style:'currency',currency:'USD',maximumFractionDigits:2}).format(value);
 const pct = value => `${value > 0 ? '+' : ''}${Number(value).toFixed(3)}%`;
