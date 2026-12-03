@@ -1,0 +1,7 @@
+.git
+.openai
+.env
+.env.*
+__pycache__
+*.pyc
+check_site.py

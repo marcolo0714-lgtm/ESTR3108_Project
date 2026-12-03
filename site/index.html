@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Inspect the evidence, decisions, and results of a recorded five-day experiment with three LLM trading frameworks.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Historical Trading Lab · ESTR3108</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="data/experiment.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="#results"><span class="brand-mark" aria-hidden="true">TL</span><span>Historical Trading Lab<small>ESTR3108 · Recorded experiment</small></span></a>
+      <nav aria-label="Main navigation">
+        <a href="#results" id="nav-results">Results</a>
+        <a href="#explorer" id="nav-explorer">Decision Explorer</a>
+        <button class="text-button" id="details-open">Experiment details</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"><div class="loading" role="status">Loading the recorded experiment…</div></main>
+  <footer><span>FinMem · FinAgent · TradingAgents</span><span>Recorded frameworks · Historical virtual-money experiment</span></footer>
+  <dialog id="details-dialog" aria-labelledby="details-title"><div id="details-content"></div><form method="dialog"><button class="button">Close details</button></form></dialog>
+  <noscript><p>This interactive viewer needs JavaScript. The recorded data is available in <a href="data/experiment.json">experiment.json</a>.</p></noscript>
+</body>
+</html>
