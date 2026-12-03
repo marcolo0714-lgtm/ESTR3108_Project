@@ -1,10 +1,12 @@
 # Historical Trading Lab website
 
 Static viewer for the completed September and November experiments.
-The experiment selector defaults to `september_21_25_qwen3` (September 21–25),
-with `three_stocks_five_days_qwen3` (November 16–20) retained for comparison.
+The experiment selector defaults to `september_21_25_authors_qwen_bounded`
+(September 21-25, authors' implementations), with the earlier September and
+November compact experiments retained for comparison.
 No API keys or model calls are needed to view it. `dist/` contains the deployable
-site, all three recorded datasets, and 45 historical input charts.
+site, all three recorded datasets, and 45 historical input charts. The same
+complete viewer is available directly in this directory for Git-based deployments.
 
 Results, equity curves, trade counts, dates, API costs, and decision logs follow
 the selected run. September shows all three frameworks' individual equity
@@ -36,14 +38,22 @@ Import the repository into Vercel with these settings:
 | Framework Preset | Other |
 | Build Command | Empty / disabled |
 | Install Command | Empty / disabled |
-| Output Directory | `dist` |
+| Output Directory | `.` (the `site` directory itself) |
 | Environment variables | None |
 
-`vercel.json` supplies the static settings. Commit the generated `dist/` directory
-with the website before deploying. No Python or Node installation/build step is
-needed on Vercel; the export is already built. Hash-based navigation also works
+`vercel.json` supplies the static settings. Commit `data/` and `charts/` alongside
+`index.html`, `app.js`, and `style.css` before deploying. The root `.gitignore`
+excludes only the project's private `/data/`, allowing the public `site/data/`
+exports into Git. The generated `dist/` copy remains ignored and is not required
+by Vercel. No Python or Node installation/build step is needed on Vercel; the
+export is already built. Hash-based navigation also works
 on ordinary static hosts without route rewrites. Do not upload the experiment's
 parent folder or its `.env`.
+
+For an existing Vercel project, remove any dashboard Output Directory override of
+`dist` (or change it to `.`), keep Root Directory set to `site`, and redeploy the
+commit containing `site/data/experiment.js`. A deployment without that file shows
+"The experiment bundle is incomplete" even if local files work.
 
 The previous ChatGPT hosting manifest has been removed. This version is prepared
 for Vercel or another static host; it has not been deployed to Vercel yet.

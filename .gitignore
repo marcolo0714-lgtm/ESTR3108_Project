@@ -6,7 +6,7 @@ __pycache__/
 .venv/
 .venv-upstream/
 vendor/
-data/
+/data/
 runs/
 site/dist/
 *.zip

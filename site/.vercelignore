@@ -5,3 +5,4 @@
 __pycache__
 *.pyc
 check_site.py
+dist/

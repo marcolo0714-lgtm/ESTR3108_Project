@@ -19,7 +19,7 @@ def check():
     november = next(run for run in runs if run['config']['decision_start'].startswith('2026-11'))
     shots = Path('C:/workspace/trading-lab-qa'); shots.mkdir(parents=True, exist_ok=True)
     errors = []
-    server = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=str(root / 'dist')))
+    server = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=str(root)))
     Thread(target=server.serve_forever, daemon=True).start()
     origin = f'http://127.0.0.1:{server.server_port}'
     cash = lambda value: f'${value:,.2f}'
