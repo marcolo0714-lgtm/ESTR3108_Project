@@ -1,0 +1,18 @@
+--- a/puppy/agent.py
++++ b/puppy/agent.py
+@@ -11,13 +11,14 @@
+ from .environment import market_info_type
+ from typing import Dict, Union, Any, List
+ from .reflection import trading_reflection
+-from transformers import AutoTokenizer
++# Tokenizer imported lazily: no tokenizer download when truncation is disabled.
+ 
+ 
+ class TextTruncator:
+     def __init__(self, tokenization_model_name):
+         self.tokenization_model_name = tokenization_model_name
+         self.token = os.environ.get("HF_TOKEN", None)
++        from transformers import AutoTokenizer
+         self.tokenizer = AutoTokenizer.from_pretrained(
+             self.tokenization_model_name, auth_token=self.token
+         )

@@ -1,0 +1,36 @@
+{
+  "run_id": "september_21_25_qwen3",
+  "stocks": {
+    "AAPL": "Apple Inc",
+    "MSFT": "Microsoft",
+    "NVDA": "Nvidia"
+  },
+  "decision_start": "2026-09-21",
+  "decision_end": "2026-09-25",
+  "expected_days": 5,
+  "initial_cash_per_stock": 33333.333333333336,
+  "fee_bps": 5,
+  "slippage_bps": 5,
+  "dividend_policy": "accrue_on_ex_date_as_nonspendable_receivable",
+  "price_history_days": 100,
+  "news_history_days": 7,
+  "news_provider": "massive",
+  "news_per_day": 8,
+  "minimum_news_per_stock": 3,
+  "text_model": "deepseek/deepseek-v4-flash",
+  "vision_model": "qwen/qwen3-vl-8b-instruct",
+  "max_completion_tokens": 4096,
+  "max_input_bytes": 80000,
+  "budget_usd": 4.0,
+  "price_ceiling_per_million": {
+    "prompt": 0.25,
+    "completion": 1.0
+  },
+  "frameworks": [
+    "FinMem",
+    "FinAgent",
+    "TradingAgents"
+  ],
+  "implementation": "compact_paper_inspired",
+  "implementation_note": "Independent educational implementations of the published architectures. Not execution of the original GitHub repositories or reproduction of paper results."
+}

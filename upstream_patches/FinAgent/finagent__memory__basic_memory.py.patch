@@ -1,0 +1,19 @@
+--- a/finagent/memory/basic_memory.py
++++ b/finagent/memory/basic_memory.py
+@@ -8,6 +8,7 @@
+ )
+ 
+ import time
++import hashlib
+ import json
+ import os
+ 
+@@ -37,7 +38,7 @@
+         """
+         Add data to memory.
+         """
+-        name = time.strftime("%Y-%m-%d-%H:%M:%S", time.localtime())  # the unique id of the added unit.
++        name = hashlib.sha256(json.dumps(data, sort_keys=True, default=str).encode()).hexdigest()  # the unique id of the added unit.
+         self.memory[name] = data
+ 
+         assert embedding_key in data, f"embedding_key {embedding_key} not in data"

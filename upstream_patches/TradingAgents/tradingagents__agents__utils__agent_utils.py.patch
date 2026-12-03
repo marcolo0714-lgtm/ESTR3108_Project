@@ -1,0 +1,11 @@
+--- a/tradingagents/agents/utils/agent_utils.py
++++ b/tradingagents/agents/utils/agent_utils.py
+@@ -10,7 +10,7 @@
+ import os
+ from dateutil.relativedelta import relativedelta
+ from langchain_openai import ChatOpenAI
+-import tradingagents.dataflows.interface as interface
++from trading_lab.upstream_frozen import interface
+ from tradingagents.default_config import DEFAULT_CONFIG
+ from langchain_core.messages import HumanMessage
+ 

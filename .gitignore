@@ -1,0 +1,24 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.venv/
+.venv-upstream/
+vendor/
+data/
+runs/
+site/dist/
+*.zip
+
+# PowerPoint and Word documents in the project root only
+/*.[pP][pP][tT]
+/*.[pP][pP][tT][xXmM]
+/*.[pP][pP][sS]
+/*.[pP][pP][sS][xXmM]
+/*.[pP][oO][tT]
+/*.[pP][oO][tT][xXmM]
+/*.[dD][oO][cC]
+/*.[dD][oO][cC][xXmM]
+/*.[dD][oO][tT]
+/*.[dD][oO][tT][xXmM]

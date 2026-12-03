@@ -1,0 +1,29 @@
+--- a/finagent/asset/base.py
++++ b/finagent/asset/base.py
+@@ -25,7 +25,7 @@
+         traders = {}
+         for trader_path in traders_paths:
+             name = os.path.basename(trader_path).replace(".txt", "")
+-            with open(trader_path, "r") as f:
++            with open(trader_path, "r", encoding="utf-8") as f:
+                 text = f.read().strip()
+                 traders[name] = text
+         return traders
+@@ -36,7 +36,7 @@
+         asset_infos = {}
+         asset_infos_paths = glob(os.path.join(asset_infos_dir_path, "**", "*.json"), recursive=True)
+         for asset_info_path in asset_infos_paths:
+-            with open(asset_info_path, "r") as f:
++            with open(asset_info_path, "r", encoding="utf-8") as f:
+                 asset_info = json.load(f)
+                 for k, v in asset_info.items():
+                     if k not in asset_infos:
+@@ -50,7 +50,7 @@
+ 
+         modules_paths = glob(os.path.join(modules_dir_path, "**", "*.html"), recursive=True)
+         for module_path in modules_paths:
+-            with open(module_path, "r") as f:
++            with open(module_path, "r", encoding="utf-8") as f:
+                 module = BeautifulSoup(f.read(), "html.parser")
+                 name = os.path.basename(module_path).replace(".html", "")
+                 modules[name] = module

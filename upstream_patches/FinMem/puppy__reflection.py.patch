@@ -1,0 +1,44 @@
+--- a/puppy/reflection.py
++++ b/puppy/reflection.py
+@@ -1,12 +1,12 @@
+ # sourcery skip: dont-import-test-modules
+ from rich import print
+ import logging
+-import guardrails as gd
++from trading_lab import upstream_validation as gd
+ from datetime import date
+ from .run_type import RunMode
+ from pydantic import BaseModel, Field
+ from httpx import HTTPStatusError
+-from guardrails.validators import ValidChoices
++# Choice constraints are JSON Schema enums, checked by our single-call validator.
+ from typing import List, Callable, Dict, Union, Any, Tuple
+ from .chat import LongerThanContextError
+ from .prompts import (
+@@ -35,7 +35,7 @@
+             description=train_memory_id_extract_prompt.format(
+                 memory_layer=memory_layer
+             ),
+-            validators=[ValidChoices(id_list, on_fail="reask")],  # type: ignore
++            json_schema_extra={"enum": id_list},  # type: ignore
+         )
+ 
+     return Memory
+@@ -46,7 +46,7 @@
+         memory_index: int = Field(
+             ...,
+             description=test_memory_id_extract_prompt.format(memory_layer=memory_layer),
+-            validators=[ValidChoices(id_list)],  # type: ignore
++            json_schema_extra={"enum": id_list},  # type: ignore
+         )
+ 
+     return Memory
+@@ -108,7 +108,7 @@
+         investment_decision: str = Field(
+             ...,
+             description=test_invest_action_choice,
+-            validators=[ValidChoices(choices=["buy", "sell", "hold"])],  # type: ignore
++            json_schema_extra={"enum": ["buy", "sell", "hold"]},  # type: ignore
+         )
+         summary_reason: str = Field(
+             ...,

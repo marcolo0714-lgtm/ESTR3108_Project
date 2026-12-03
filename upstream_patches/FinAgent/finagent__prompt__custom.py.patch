@@ -1,0 +1,11 @@
+--- a/finagent/prompt/custom.py
++++ b/finagent/prompt/custom.py
+@@ -79,7 +79,7 @@
+                     })
+ 
+                 elif tag.name == "img":
+-                    image_path = tag.attrs["src"]
++                    image_path = tag.attrs.get("src")
+ 
+                     if image_path is None or not os.path.exists(image_path):
+                         message["content"].append({

@@ -1,0 +1,21 @@
+--- a/chromadb/utils/embedding_functions/__init__.py
++++ b/chromadb/utils/embedding_functions/__init__.py
+@@ -47,15 +47,9 @@
+ 
+ 
+ # Define and export the default embedding function
+-def DefaultEmbeddingFunction() -> Optional[EmbeddingFunction[Documents]]:
+-    if is_thin_client:
+-        return None
+-    else:
+-        return cast(
+-            EmbeddingFunction[Documents],
+-            # This is implicitly imported above
+-            ONNXMiniLM_L6_V2(),  # type: ignore[name-defined] # noqa: F821
+-        )
++def DefaultEmbeddingFunction():
++    # Trading Lab: supplied vectors only; do not initialize ONNX/telemetry.
++    return None
+ 
+ 
+ def get_builtins() -> Set[str]:

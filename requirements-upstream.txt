@@ -1,0 +1,26 @@
+# Isolated Python 3.10 environment; do not install into the compact runner's env.
+numpy==1.26.4
+pandas==2.3.3
+requests>=2.32,<3
+python-dotenv>=1.1,<2
+yfinance>=0.2.65,<2
+matplotlib==3.10.9
+faiss-cpu==1.16.0
+sortedcontainers==2.4.0
+polars==0.20.31
+toml==0.10.2
+rich>=13,<16
+annotated-types>=0.6
+langchain-community==0.3.31
+langchain-openai==0.3.35
+langgraph==0.2.76
+chromadb==0.5.23
+posthog==3.25.0
+mmengine==0.10.7
+beautifulsoup4>=4.12,<5
+backoff==2.2.1
+tiktoken>=0.7,<1
+json5>=0.9,<1
+jsonschema>=4,<5
+ta==0.11.0
+stockstats==0.6.14

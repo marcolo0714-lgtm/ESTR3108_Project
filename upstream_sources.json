@@ -1,0 +1,5 @@
+{
+  "FinMem": {"repository": "pipiku915/FinMem-LLM-StockTrading", "commit": "be814aa47970de9bf2fdd6a1d5a60ae5cf361b46", "directory": "FinMem"},
+  "FinAgent": {"repository": "DVampire/FinAgent", "commit": "17248a0b8b729ee3e093e30bb7bea7f52181f363", "directory": "FinAgent"},
+  "TradingAgents": {"repository": "TauricResearch/TradingAgents", "commit": "718df3493256ab607955c44903f3971c5c587313", "directory": "TradingAgentsSource"}
+}

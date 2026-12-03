@@ -1,0 +1,60 @@
+{
+  "run_id": "september_21_25_authors_qwen_bounded",
+  "stocks": {
+    "AAPL": "Apple Inc",
+    "MSFT": "Microsoft",
+    "NVDA": "Nvidia"
+  },
+  "decision_start": "2026-09-21",
+  "decision_end": "2026-09-25",
+  "expected_days": 5,
+  "initial_cash_per_stock": 33333.333333333336,
+  "fee_bps": 5,
+  "slippage_bps": 5,
+  "dividend_policy": "accrue_on_ex_date_as_nonspendable_receivable",
+  "price_history_days": 100,
+  "news_history_days": 7,
+  "news_provider": "massive",
+  "news_per_day": 8,
+  "minimum_news_per_stock": 3,
+  "text_model": "deepseek/deepseek-v4-flash",
+  "vision_model": "qwen/qwen3-vl-8b-instruct",
+  "max_completion_tokens": 4096,
+  "max_input_bytes": 160000,
+  "budget_usd": 4.0,
+  "price_ceiling_per_million": {
+    "prompt": 0.25,
+    "completion": 1.0
+  },
+  "frameworks": [
+    "FinMem",
+    "FinAgent",
+    "TradingAgents"
+  ],
+  "implementation": "upstream_modified",
+  "implementation_note": "Modified authors' pinned GitHub implementations. Original agent workflows and memory algorithms; shared frozen data, OpenRouter models and common long-only execution. Not an exact paper reproduction.",
+  "dataset_run_id": "september_21_25_qwen3",
+  "embedding_model": "qwen/qwen3-embedding-8b",
+  "embedding_dimension": 4096,
+  "source_manifest": {
+    "FinMem": {
+      "repository": "pipiku915/FinMem-LLM-StockTrading",
+      "commit": "be814aa47970de9bf2fdd6a1d5a60ae5cf361b46",
+      "directory": "FinMem"
+    },
+    "FinAgent": {
+      "repository": "DVampire/FinAgent",
+      "commit": "17248a0b8b729ee3e093e30bb7bea7f52181f363",
+      "directory": "FinAgent"
+    },
+    "TradingAgents": {
+      "repository": "TauricResearch/TradingAgents",
+      "commit": "718df3493256ab607955c44903f3971c5c587313",
+      "directory": "TradingAgentsSource"
+    }
+  },
+  "sizing_policy": "BUY targets 100%; SELL targets 0%; HOLD unchanged; native categorical actions mapped identically for all three backends",
+  "seed": 42,
+  "price_history_warmup": true,
+  "max_tool_rounds": 2
+}

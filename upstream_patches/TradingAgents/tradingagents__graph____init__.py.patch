@@ -1,0 +1,10 @@
+--- a/tradingagents/graph/__init__.py
++++ b/tradingagents/graph/__init__.py
+@@ -1,6 +1,6 @@
+ # TradingAgents/graph/__init__.py
+ 
+-from .trading_graph import TradingAgentsGraph
++# GraphSetup is used with controlled transport and frozen data adapters.
+ from .conditional_logic import ConditionalLogic
+ from .setup import GraphSetup
+ from .propagation import Propagator
